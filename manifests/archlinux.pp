@@ -22,6 +22,10 @@ class updates::archlinux (
     enable => true,
   }
 
+  file { '/etc/pacman.d/mirrorlist':
+    content => 'Server = https://fastly.mirror.pkgbuild.com/$repo/os/$arch',
+  }
+
   file { '/etc/systemd/system/pacman-cache-clean.service':
     ensure => file,
     source => 'puppet:///modules/updates/pacman-cache-clean.service',
